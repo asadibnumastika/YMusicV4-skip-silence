@@ -123,7 +123,10 @@ jobs:
 
       - name: Assemble Debug APKs
         working-directory: YMusicV4
-        run: ./gradlew :androidApp:assembleDebug
+        run: |
+          chmod +x gradlew
+          sed -i 's/\r$//' gradlew
+          ./gradlew :androidApp:assembleDebug
 
       - name: Upload Debug APKs
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
